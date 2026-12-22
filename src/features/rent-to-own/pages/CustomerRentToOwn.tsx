@@ -1,13 +1,16 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Button, Card, Spinner } from '@/components/ui'
 import { Catalogue } from '../components/Catalogue'
 import { DemoBanner } from '../components/DemoBanner'
 import { PaymentModal } from '../components/PaymentModal'
+import { ProductImage } from '../components/ProductImage'
 import { PaymentHistory, Schedule } from '../components/Schedule'
 import { formatDate, formatMoney } from '../format'
 import { useResetDemo, useRtoState, useViewer } from '../hooks'
 import { isOpen, summarise, todayInGaborone } from '../ledger'
-import { RTO_PRODUCTS } from '../mockData'
+import { rtoLinks } from '../links'
+import { findProduct, findVendor } from '../mockData'
 import type { Plan } from '../types'
 
 export function CustomerRentToOwn() {
@@ -41,7 +44,7 @@ export function CustomerRentToOwn() {
       {owned.map((p) => (
         <Card key={p.id} padding="sm" className="border-forest-200 bg-forest-50">
           <p className="text-sm font-medium text-forest-800">
-            Fully paid. {RTO_PRODUCTS.find((x) => x.id === p.productId)?.title} is yours.
+            Fully paid. {findProduct(p.productId)?.title} is yours.
           </p>
         </Card>
       ))}
@@ -53,7 +56,7 @@ export function CustomerRentToOwn() {
 
 function CurrentPlan({ plan }: { plan: Plan }) {
   const [paying, setPaying] = useState(false)
-  const product = RTO_PRODUCTS.find((p) => p.id === plan.productId)
+  const product = findProduct(plan.productId)
   const s = summarise(plan, todayInGaborone())
   const percent = Math.round((s.totalPaid / plan.totalPrice) * 100)
 
@@ -62,7 +65,7 @@ function CurrentPlan({ plan }: { plan: Plan }) {
       <Card>
         <h2 className="font-semibold text-gray-900">{product?.title}</h2>
         <p className="mt-1 text-sm text-gray-600">
-          Application sent {formatDate(plan.appliedOn)}. Waiting for {product?.vendorName} to approve it.
+          Application sent {formatDate(plan.appliedOn)}. Waiting for {findVendor(product?.vendorId)?.name} to approve it.
         </p>
       </Card>
     )
@@ -71,9 +74,18 @@ function CurrentPlan({ plan }: { plan: Plan }) {
   return (
     <>
       <Card className="space-y-4">
+        {product?.imageUrl && <ProductImage product={product} className="max-w-sm" />}
+
         <div>
           <p className="text-xs uppercase tracking-wide text-gray-500">Your item · renting to own</p>
-          <h2 className="font-display text-xl font-bold text-gray-900">{product?.title}</h2>
+          <h2 className="font-display text-xl font-bold text-gray-900">
+            {product && <Link to={rtoLinks.item(product.id)} className="hover:text-primary-700">{product.title}</Link>}
+          </h2>
+          {product && (
+            <Link to={rtoLinks.vendor(product.vendorId)} className="text-sm text-gray-500 hover:text-primary-700">
+              {findVendor(product.vendorId)?.name}
+            </Link>
+          )}
         </div>
 
         <div>

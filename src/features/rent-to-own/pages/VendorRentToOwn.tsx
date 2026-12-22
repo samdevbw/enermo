@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Search, Users, AlertTriangle, Wallet } from 'lucide-react'
 import { Badge, Button, Card, EmptyState, Input, Modal, Spinner, StatCard } from '@/components/ui'
 import { DemoBanner } from '../components/DemoBanner'
@@ -6,7 +7,8 @@ import { PaymentHistory, Schedule } from '../components/Schedule'
 import { formatMoney } from '../format'
 import { useDecide, useRtoState } from '../hooks'
 import { isOpen, summarise, todayInGaborone, type PlanSummary } from '../ledger'
-import { RTO_PRODUCTS } from '../mockData'
+import { rtoLinks } from '../links'
+import { findProduct, findVendor } from '../mockData'
 import type { Customer, Plan, RtoProduct } from '../types'
 
 type Filter = 'all' | 'applications' | 'behind' | 'on_track' | 'completed'
@@ -50,7 +52,7 @@ export function VendorRentToOwn() {
   // Demo: every vendor sees all sample plans. Live data must be limited by RLS.
   const rows: Row[] = data.plans.flatMap((plan) => {
     const customer = data.customers.find((c) => c.id === plan.customerId)
-    const product = RTO_PRODUCTS.find((p) => p.id === plan.productId)
+    const product = findProduct(plan.productId)
     if (!customer || !product || plan.status === 'declined') return []
     const summary = summarise(plan, today)
     return [{ plan, customer, product, summary, status: statusOf(plan, summary) }]
@@ -101,10 +103,14 @@ export function VendorRentToOwn() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-gray-900">{r.customer.name}</p>
+                      <Link to={rtoLinks.customer(r.customer.id)} className="font-semibold text-gray-900 underline-offset-2 hover:text-primary-700 hover:underline">{r.customer.name}</Link>
                       <StatusBadge row={r} />
                     </div>
-                    <p className="text-sm text-gray-700">{r.product.title}</p>
+                    <p className="text-sm">
+                      <Link to={rtoLinks.item(r.product.id)} className="text-primary-600 hover:underline">{r.product.title}</Link>
+                      {' · '}
+                      <Link to={rtoLinks.vendor(r.product.vendorId)} className="text-gray-500 hover:underline">{findVendor(r.product.vendorId)?.name}</Link>
+                    </p>
                     <p className="text-xs text-gray-500">
                       {[r.customer.phone, r.customer.location].filter(Boolean).join(' · ')}
                     </p>

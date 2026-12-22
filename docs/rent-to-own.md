@@ -9,6 +9,9 @@ Customers apply for one small household item, pay a deposit and monthly instalme
 |---|---|
 | `/rent-to-own` | signed-in customers |
 | `/vendor/rent-to-own` | vendors and admins |
+| `/rent-to-own/items/:productId` | item page |
+| `/rent-to-own/vendors/:vendorId` | sample vendor page |
+| `/vendor/rent-to-own/customers/:customerId` | customer record, vendors and admins |
 
 ## Run and deploy
 `npm run dev`, or `npm run build` for your normal hosting. Note that deploying puts the demo tab in front of real users, labelled as a demonstration.

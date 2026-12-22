@@ -1,14 +1,31 @@
-// DEMO DATA. Every person, price and payment here is invented.
+// DEMO DATA. People, payments and payment terms are invented. Items with a
+// listingSlug copy a real listing's details; its vendor has not offered terms.
 import { addMonths, quote } from './ledger'
-import type { Customer, IsoDate, Payment, PaymentMethod, Plan, RtoProduct, RtoState, TermMonths } from './types'
+import type { Customer, IsoDate, Payment, PaymentMethod, Plan, RtoProduct, RtoState, RtoVendor, TermMonths } from './types'
+
+export const RTO_VENDORS: RtoVendor[] = [
+  { id: 'solar-shop', name: 'Demo Solar Shop', city: 'Gaborone' },
+  { id: 'green-cooking', name: 'Demo Green Cooking', city: 'Francistown' },
+  { id: 'power-store', name: 'Demo Power Store', city: 'Maun' },
+  { id: '15830547-85b2-4035-a710-3258ee399d73', name: 'SunTech Botswana', city: 'Gaborone', listed: true },
+]
+
+export const findProduct = (id: string | undefined) => RTO_PRODUCTS.find((p) => p.id === id)
+export const findVendor = (id: string | undefined) => RTO_VENDORS.find((v) => v.id === id)
 
 export const RTO_PRODUCTS: RtoProduct[] = [
-  { id: 'lantern', title: 'Solar Lantern & Phone Charger', summary: 'Two lamps and a USB charging port. No installer needed.', cashPrice: 85000, vendorName: 'Demo Solar Shop', terms: [6] },
-  { id: 'home-kit', title: 'Home Solar Kit 100W', summary: 'Panel, battery and four LED lights for a small home.', cashPrice: 320000, vendorName: 'Demo Solar Shop', terms: [6, 12] },
-  { id: 'stove', title: 'Household Biogas Stove', summary: 'Two-plate burner for a home biogas supply.', cashPrice: 140000, vendorName: 'Demo Green Cooking', terms: [6, 12] },
-  { id: 'inverter', title: '1kVA Backup Inverter & Battery', summary: 'Keeps lights, router and TV on during outages.', cashPrice: 690000, vendorName: 'Demo Power Store', terms: [6, 12, 18] },
-  { id: 'fridge', title: 'Solar Fridge 100L', summary: 'Fridge with its own panel and battery.', cashPrice: 850000, vendorName: 'Demo Power Store', terms: [12, 18] },
-  { id: 'geyser', title: 'Solar Water Heater 100L', summary: 'Rooftop hot water for a family home.', cashPrice: 980000, vendorName: 'Demo Green Cooking', terms: [12, 18] },
+  { id: 'lantern', category: 'Portable Solar', title: 'Solar Lantern & Phone Charger', summary: 'Two lamps and a USB charging port. No installer needed.', cashPrice: 85000, vendorId: 'solar-shop', terms: [6] },
+  { id: 'home-kit', category: 'Solar Home Systems', title: 'Home Solar Kit 100W', summary: 'Panel, battery and four LED lights for a small home.', cashPrice: 320000, vendorId: 'solar-shop', terms: [6, 12], imageUrl: '/rto/home-kit-100w.svg' },
+  { id: 'stove', category: 'Biogas', title: 'Household Biogas Stove', summary: 'Two-plate burner for a home biogas supply.', cashPrice: 140000, vendorId: 'green-cooking', terms: [6, 12] },
+  { id: 'inverter', category: 'Backup Power', title: '1kVA Backup Inverter & Battery', summary: 'Keeps lights, router and TV on during outages.', cashPrice: 690000, vendorId: 'power-store', terms: [6, 12, 18] },
+  { id: 'fridge', category: 'Solar Appliances', title: 'Solar Fridge 100L', summary: 'Fridge with its own panel and battery.', cashPrice: 850000, vendorId: 'power-store', terms: [12, 18] },
+  { id: 'geyser', category: 'Water Heating', title: 'Solar Water Heater 100L', summary: 'Rooftop hot water for a family home.', cashPrice: 980000, vendorId: 'green-cooking', terms: [12, 18] },
+  {
+    id: 'water-pump', category: 'Solar Water Pumps', title: 'Solar Water Pump 1.5HP', brand: 'Lorentz', model: 'PS2-1500',
+    summary: 'Solar-powered water pump, 1.5HP.', cashPrice: 1399900, vendorId: '15830547-85b2-4035-a710-3258ee399d73', terms: [12, 18],
+    imageUrl: 'https://framerusercontent.com/images/HcxoZQYPvIbCtsG2kms75uVngsI.jpg?width=800&height=800',
+    listingSlug: 'solar-water-pump-1-5hp',
+  },
 ]
 
 const METHODS: PaymentMethod[] = ['orange_money', 'card', 'myzaka', 'paypal']

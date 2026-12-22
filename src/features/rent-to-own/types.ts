@@ -13,8 +13,22 @@ export interface RtoProduct {
   title: string
   summary: string
   cashPrice: Thebe
-  vendorName: string
+  vendorId: string
+  category: string
   terms: TermMonths[]
+  imageUrl?: string
+  brand?: string
+  model?: string
+  /** Set when the item is a real marketplace listing: links go to its public page. */
+  listingSlug?: string
+}
+
+export interface RtoVendor {
+  id: string
+  name: string
+  city: string
+  /** True for a real marketplace vendor, as opposed to a demo one. */
+  listed?: boolean
 }
 
 export interface Customer {

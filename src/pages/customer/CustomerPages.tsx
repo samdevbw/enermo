@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ShoppingCart, Package, ArrowRight } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useCustomerOrders } from '@/hooks/useProducts'
+import { RtoSummaryCard } from '@/features/rent-to-own/components/RtoSummaryCard'
 import { Card, StatCard, Badge, EmptyState, Spinner, Button } from '@/components/ui'
 
 export function CustomerDashboard() {
@@ -32,6 +33,8 @@ export function CustomerDashboard() {
         <StatCard label="Total Orders" value={orders.length} icon={<ShoppingCart size={20} />} color="yellow" />
         <StatCard label="Active Orders" value={activeOrders} icon={<Package size={20} />} color="blue" />
       </div>
+
+      <RtoSummaryCard />
 
       <Card>
         <div className="flex items-center justify-between mb-4">

@@ -29,6 +29,7 @@ export function RtoProductCard({ product, blocked, onApply }: Props) {
         <h3 className="mb-2 text-sm font-semibold leading-snug text-gray-900">
           <Link to={rtoLinks.item(product.id)} className="hover:text-primary-700">{product.title}</Link>
         </h3>
+        {product.brand && <p className="mb-2 text-xs text-gray-500">{product.brand} · {product.model}</p>}
         {vendor && (
           <Link to={rtoLinks.vendor(vendor.id)} className="mb-3 flex items-center gap-1.5 text-xs text-gray-500 hover:text-primary-700">
             <MapPin size={12} className="shrink-0 text-gray-400" aria-hidden />
@@ -38,6 +39,9 @@ export function RtoProductCard({ product, blocked, onApply }: Props) {
         <div className="mt-auto border-t border-gray-50 pt-3">
           <p className="font-display text-lg font-bold text-gray-900">{formatMoney(quote(product.cashPrice, months).monthly)}</p>
           <p className="mb-3 text-xs text-gray-400">per month for {months} months · cash {formatMoney(product.cashPrice)}</p>
+          {product.listingSlug && (
+            <p className="mb-3 text-xs text-primary-800">Example terms only. This vendor does not offer them yet.</p>
+          )}
           <Button size="sm" variant="outline" fullWidth disabled={blocked} onClick={onApply}>
             {blocked ? 'Locked' : 'See plans and apply'}
           </Button>

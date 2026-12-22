@@ -1,4 +1,5 @@
-// DEMO DATA. Every person, price and payment here is invented.
+// DEMO DATA. People, payments and payment terms are invented. Items with a
+// listingSlug copy a real listing's details; its vendor has not offered terms.
 import { addMonths, quote } from './ledger'
 import type { Customer, IsoDate, Payment, PaymentMethod, Plan, RtoProduct, RtoState, RtoVendor, TermMonths } from './types'
 
@@ -6,6 +7,7 @@ export const RTO_VENDORS: RtoVendor[] = [
   { id: 'solar-shop', name: 'Demo Solar Shop', city: 'Gaborone' },
   { id: 'green-cooking', name: 'Demo Green Cooking', city: 'Francistown' },
   { id: 'power-store', name: 'Demo Power Store', city: 'Maun' },
+  { id: '15830547-85b2-4035-a710-3258ee399d73', name: 'SunTech Botswana', city: 'Gaborone', listed: true },
 ]
 
 export const findProduct = (id: string | undefined) => RTO_PRODUCTS.find((p) => p.id === id)
@@ -18,6 +20,12 @@ export const RTO_PRODUCTS: RtoProduct[] = [
   { id: 'inverter', category: 'Backup Power', title: '1kVA Backup Inverter & Battery', summary: 'Keeps lights, router and TV on during outages.', cashPrice: 690000, vendorId: 'power-store', terms: [6, 12, 18] },
   { id: 'fridge', category: 'Solar Appliances', title: 'Solar Fridge 100L', summary: 'Fridge with its own panel and battery.', cashPrice: 850000, vendorId: 'power-store', terms: [12, 18] },
   { id: 'geyser', category: 'Water Heating', title: 'Solar Water Heater 100L', summary: 'Rooftop hot water for a family home.', cashPrice: 980000, vendorId: 'green-cooking', terms: [12, 18] },
+  {
+    id: 'water-pump', category: 'Solar Water Pumps', title: 'Solar Water Pump 1.5HP', brand: 'Lorentz', model: 'PS2-1500',
+    summary: 'Solar-powered water pump, 1.5HP.', cashPrice: 1399900, vendorId: '15830547-85b2-4035-a710-3258ee399d73', terms: [12, 18],
+    imageUrl: 'https://framerusercontent.com/images/HcxoZQYPvIbCtsG2kms75uVngsI.jpg?width=800&height=800',
+    listingSlug: 'solar-water-pump-1-5hp',
+  },
 ]
 
 const METHODS: PaymentMethod[] = ['orange_money', 'card', 'myzaka', 'paypal']

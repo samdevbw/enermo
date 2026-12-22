@@ -6,7 +6,7 @@ export function ProductImage({ product, className = '' }: { product: RtoProduct;
   return (
     <div className={`flex aspect-[4/3] items-center justify-center overflow-hidden bg-gray-100 ${className}`}>
       {product.imageUrl ? (
-        <img src={product.imageUrl} alt={`Illustration of the ${product.title}`} className="h-full w-full object-cover" />
+        <img src={product.imageUrl} alt={product.title} className="h-full w-full object-cover" />
       ) : (
         <Package size={32} className="text-gray-300" aria-hidden />
       )}

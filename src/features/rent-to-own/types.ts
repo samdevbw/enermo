@@ -13,9 +13,16 @@ export interface RtoProduct {
   title: string
   summary: string
   cashPrice: Thebe
-  vendorName: string
+  vendorId: string
+  category: string
   terms: TermMonths[]
   imageUrl?: string
+}
+
+export interface RtoVendor {
+  id: string
+  name: string
+  city: string
 }
 
 export interface Customer {

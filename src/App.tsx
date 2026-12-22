@@ -37,6 +37,10 @@ import {
 import { CustomerRentToOwn } from '@/features/rent-to-own/pages/CustomerRentToOwn'
 import { VendorRentToOwn } from '@/features/rent-to-own/pages/VendorRentToOwn'
 
+import { ItemPage } from '@/features/rent-to-own/pages/ItemPage'
+import { VendorProfilePage } from '@/features/rent-to-own/pages/VendorProfilePage'
+import { CustomerProfilePage } from '@/features/rent-to-own/pages/CustomerProfilePage'
+
 // Customer + Admin
 import { CustomerDashboard, AdminDashboard } from '@/pages/customer/CustomerPages'
 import { CustomerSettings, VendorSettings } from '@/pages/settings/Settings'
@@ -89,6 +93,8 @@ export default function App() {
                 <Route path="dashboard" element={<CustomerDashboard />} />
                 <Route path="orders" element={<CustomerDashboard />} />
                 <Route path="rent-to-own" element={<CustomerRentToOwn />} />
+                <Route path="rent-to-own/items/:productId" element={<ItemPage />} />
+                <Route path="rent-to-own/vendors/:vendorId" element={<VendorProfilePage />} />
                 <Route path="settings" element={<CustomerSettings />} />
               </Route>
             </Route>
@@ -101,6 +107,7 @@ export default function App() {
                 <Route path="vendor/inquiries" element={<VendorInquiries />} />
                 <Route path="vendor/orders" element={<VendorOrders />} />
                 <Route path="vendor/rent-to-own" element={<VendorRentToOwn />} />
+                <Route path="vendor/rent-to-own/customers/:customerId" element={<CustomerProfilePage />} />
                 <Route path="vendor/settings" element={<VendorSettings />} />
               </Route>
             </Route>

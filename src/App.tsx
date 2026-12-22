@@ -33,6 +33,10 @@ import {
   VendorOrders,
 } from '@/pages/vendor/VendorPages'
 
+// Rent-to-Own (demo)
+import { CustomerRentToOwn } from '@/features/rent-to-own/pages/CustomerRentToOwn'
+import { VendorRentToOwn } from '@/features/rent-to-own/pages/VendorRentToOwn'
+
 // Customer + Admin
 import { CustomerDashboard, AdminDashboard } from '@/pages/customer/CustomerPages'
 import { CustomerSettings, VendorSettings } from '@/pages/settings/Settings'
@@ -84,6 +88,7 @@ export default function App() {
               <Route element={<DashboardLayout />}>
                 <Route path="dashboard" element={<CustomerDashboard />} />
                 <Route path="orders" element={<CustomerDashboard />} />
+                <Route path="rent-to-own" element={<CustomerRentToOwn />} />
                 <Route path="settings" element={<CustomerSettings />} />
               </Route>
             </Route>
@@ -95,6 +100,7 @@ export default function App() {
                 <Route path="vendor/products" element={<VendorProducts />} />
                 <Route path="vendor/inquiries" element={<VendorInquiries />} />
                 <Route path="vendor/orders" element={<VendorOrders />} />
+                <Route path="vendor/rent-to-own" element={<VendorRentToOwn />} />
                 <Route path="vendor/settings" element={<VendorSettings />} />
               </Route>
             </Route>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Sun, LayoutDashboard, Package, MessageSquare, ShoppingCart,
-  Settings, LogOut, Menu, ChevronRight  } from 'lucide-react'
+  Settings, LogOut, Menu, ChevronRight, CalendarCheck } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 
 interface NavItem {
@@ -16,12 +16,14 @@ const vendorNav: NavItem[] = [
   { to: '/vendor/products', icon: <Package size={18} />, label: 'Products' },
   { to: '/vendor/inquiries', icon: <MessageSquare size={18} />, label: 'Inquiries' },
   { to: '/vendor/orders', icon: <ShoppingCart size={18} />, label: 'Orders' },
+  { to: '/vendor/rent-to-own', icon: <CalendarCheck size={18} />, label: 'Rent-to-Own' },
   { to: '/vendor/settings', icon: <Settings size={18} />, label: 'Settings' },
 ]
 
 const customerNav: NavItem[] = [
   { to: '/dashboard', icon: <LayoutDashboard size={18} />, label: 'Overview' },
   { to: '/orders', icon: <ShoppingCart size={18} />, label: 'My Orders' },
+  { to: '/rent-to-own', icon: <CalendarCheck size={18} />, label: 'Rent-to-Own' },
   { to: '/settings', icon: <Settings size={18} />, label: 'Settings' },
 ]
 

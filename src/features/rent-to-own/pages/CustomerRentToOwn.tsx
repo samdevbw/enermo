@@ -3,6 +3,7 @@ import { Button, Card, Spinner } from '@/components/ui'
 import { Catalogue } from '../components/Catalogue'
 import { DemoBanner } from '../components/DemoBanner'
 import { PaymentModal } from '../components/PaymentModal'
+import { ProductImage } from '../components/ProductImage'
 import { PaymentHistory, Schedule } from '../components/Schedule'
 import { formatDate, formatMoney } from '../format'
 import { useResetDemo, useRtoState, useViewer } from '../hooks'
@@ -71,6 +72,8 @@ function CurrentPlan({ plan }: { plan: Plan }) {
   return (
     <>
       <Card className="space-y-4">
+        {product?.imageUrl && <ProductImage product={product} className="max-w-sm" />}
+
         <div>
           <p className="text-xs uppercase tracking-wide text-gray-500">Your item · renting to own</p>
           <h2 className="font-display text-xl font-bold text-gray-900">{product?.title}</h2>

@@ -4,7 +4,7 @@ import type { Customer, IsoDate, Payment, PaymentMethod, Plan, RtoProduct, RtoSt
 
 export const RTO_PRODUCTS: RtoProduct[] = [
   { id: 'lantern', title: 'Solar Lantern & Phone Charger', summary: 'Two lamps and a USB charging port. No installer needed.', cashPrice: 85000, vendorName: 'Demo Solar Shop', terms: [6] },
-  { id: 'home-kit', title: 'Home Solar Kit 100W', summary: 'Panel, battery and four LED lights for a small home.', cashPrice: 320000, vendorName: 'Demo Solar Shop', terms: [6, 12] },
+  { id: 'home-kit', title: 'Home Solar Kit 100W', summary: 'Panel, battery and four LED lights for a small home.', cashPrice: 320000, vendorName: 'Demo Solar Shop', terms: [6, 12], imageUrl: '/rto/home-kit-100w.svg' },
   { id: 'stove', title: 'Household Biogas Stove', summary: 'Two-plate burner for a home biogas supply.', cashPrice: 140000, vendorName: 'Demo Green Cooking', terms: [6, 12] },
   { id: 'inverter', title: '1kVA Backup Inverter & Battery', summary: 'Keeps lights, router and TV on during outages.', cashPrice: 690000, vendorName: 'Demo Power Store', terms: [6, 12, 18] },
   { id: 'fridge', title: 'Solar Fridge 100L', summary: 'Fridge with its own panel and battery.', cashPrice: 850000, vendorName: 'Demo Power Store', terms: [12, 18] },

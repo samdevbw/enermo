@@ -15,6 +15,7 @@ export interface RtoProduct {
   cashPrice: Thebe
   vendorName: string
   terms: TermMonths[]
+  imageUrl?: string
 }
 
 export interface Customer {

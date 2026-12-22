@@ -4,6 +4,7 @@ import { formatMoney } from '../format'
 import { useApply } from '../hooks'
 import { quote } from '../ledger'
 import { RTO_PRODUCTS } from '../mockData'
+import { ProductImage } from './ProductImage'
 import type { Customer, RtoProduct, TermMonths } from '../types'
 
 export function Catalogue({ customer, blocked }: { customer: Customer; blocked: boolean }) {
@@ -25,6 +26,7 @@ export function Catalogue({ customer, blocked }: { customer: Customer; blocked: 
           const longest = p.terms[p.terms.length - 1]!
           return (
             <Card key={p.id} padding="sm" className="flex flex-col">
+              <ProductImage product={p} className="mb-3" />
               <h3 className="font-semibold text-gray-900">{p.title}</h3>
               <p className="mt-1 flex-1 text-sm text-gray-500">{p.summary}</p>
               <p className="mt-3 text-lg font-bold text-gray-900">
